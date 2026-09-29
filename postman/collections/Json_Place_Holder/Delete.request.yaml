@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: https://jsonplaceholder.typicode.com/posts/1
+method: DELETE
+order: 3913720742172616

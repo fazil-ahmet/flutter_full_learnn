@@ -23,12 +23,14 @@ import 'package:flutter_full_learnn/101/stateless_learn.dart';
 import 'package:flutter_full_learnn/101/text_field_learn.dart';
 import 'package:flutter_full_learnn/101/text_learn_view.dart';
 import 'package:flutter_full_learnn/101/icon_learn.dart';
+import 'package:flutter_full_learnn/202/model_learn_view.dart';
 import 'package:flutter_full_learnn/202/tab_learn.dart';
 import 'package:flutter_full_learnn/demos/color_demos_view.dart';
 import 'package:flutter_full_learnn/demos/color_life_cycle_view.dart';
 import 'package:flutter_full_learnn/demos/my_collection_demos.dart';
 import 'package:flutter_full_learnn/demos/note_demos_view.dart';
 import 'package:flutter_full_learnn/demos/stack_demo_view.dart';
+import 'package:flutter_full_learnn/202/service/service_learn_view.dart';
 
 void main() {
   runApp(const MyApp());
@@ -58,7 +60,9 @@ class MyApp extends StatelessWidget {
           //FloatingActionButton cente iöin ara yere açar;
           shape: CircularNotchedRectangle(),
         ),
-        progressIndicatorTheme: ProgressIndicatorThemeData(color: Colors.white),
+        progressIndicatorTheme: ProgressIndicatorThemeData(
+          color: Colors.white,
+        ),
         listTileTheme: ListTileThemeData(contentPadding: EdgeInsets.zero),
         cardColor: ColorsItems().Porsche,
         appBarTheme: AppBarTheme(
@@ -68,7 +72,7 @@ class MyApp extends StatelessWidget {
           systemOverlayStyle: SystemUiOverlayStyle.light,
         ),
       ),
-      home: TabLearn(),
+      home: ServiceLearnView(),
     );
   }
 }

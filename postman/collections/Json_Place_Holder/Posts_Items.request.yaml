@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: https://jsonplaceholder.typicode.com/posts
+method: GET
+order: 1790531689065

@@ -1,0 +1,16 @@
+$kind: http-request
+description: ""
+url: https://jsonplaceholder.typicode.com/posts
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"foo\",\r
+
+    \    \"body\": \"bar\",\r
+
+    \    \"userId\": 1\r
+
+    \  }"
+order: 1577718026096826
