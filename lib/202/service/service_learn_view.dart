@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_full_learnn/202/service/post_model.dart';
@@ -14,11 +13,14 @@ class ServiceLearnView extends StatefulWidget {
 class _ServiceLearnViewState extends State<ServiceLearnView> {
   List<PostModel>? _items;
   bool _isLoading = false;
+  late final Dio _networkManager;
+  final _baseUrl = 'https://jsonplaceholder.typicode.com/';
 
   //initState() içersinde await diyemeyiz.
   @override
   void initState() {
     super.initState();
+    _networkManager = Dio(BaseOptions(baseUrl: _baseUrl));
     fetchPostItems();
   }
 
@@ -28,12 +30,31 @@ class _ServiceLearnViewState extends State<ServiceLearnView> {
     });
   }
 
-  Future<void> fetchPostItems() async {
+  Future fetchPostItems() async {
     _changeLoading(true);
 
     final response = await Dio().get(
       'https://jsonplaceholder.typicode.com/posts',
     );
+    //print(response);
+
+    if (response.statusCode == HttpStatus.ok) {
+      final _dates = response.data;
+
+      if (_dates is List) {
+        setState(() {
+          _items = _dates.map((e) => PostModel.fromJson(e)).toList();
+        });
+      }
+    }
+    _changeLoading(false);
+  }
+
+  Future fetchPostItemsAdvance() async {
+    _changeLoading(true);
+
+    final response = await _networkManager.get('posts');
+    //print(response);
 
     if (response.statusCode == HttpStatus.ok) {
       final _dates = response.data;
