@@ -70,7 +70,7 @@ class _ModelLearnViewState extends State<ModelLearnView> {
         onPressed: () {
           setState(() {
             user1 = user1.copyWith(title: "on pressed");
-            user1.updateBody("fazıl");
+            user1.updateBody("fazil");
           });
         },
       ),

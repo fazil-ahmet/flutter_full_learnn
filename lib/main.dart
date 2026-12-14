@@ -23,6 +23,7 @@ import 'package:flutter_full_learnn/101/stateless_learn.dart';
 import 'package:flutter_full_learnn/101/text_field_learn.dart';
 import 'package:flutter_full_learnn/101/text_learn_view.dart';
 import 'package:flutter_full_learnn/101/icon_learn.dart';
+import 'package:flutter_full_learnn/202/cache/shared_learn_cache.dart';
 import 'package:flutter_full_learnn/202/model_learn_view.dart';
 import 'package:flutter_full_learnn/202/service/service_post_learn.dart';
 import 'package:flutter_full_learnn/202/tab_learn.dart';
@@ -68,12 +69,12 @@ class MyApp extends StatelessWidget {
         cardColor: ColorsItems().Porsche,
         appBarTheme: AppBarTheme(
           centerTitle: true,
-          backgroundColor: const Color.fromARGB(255, 9, 10, 10),
+          backgroundColor: const Color.fromARGB(255, 36, 126, 126),
           elevation: 8,
           systemOverlayStyle: SystemUiOverlayStyle.light,
         ),
       ),
-      home: ServicePostLearn(),
+      home: SharedLearnCache(),
     );
   }
 }
